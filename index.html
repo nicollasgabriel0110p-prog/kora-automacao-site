@@ -1,0 +1,1782 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kora Automação | Atendimento no WhatsApp, processos e sites</title>
+    <meta
+      name="description"
+      content="Automatize o atendimento no WhatsApp, conecte planilhas e agendas e capte clientes com sites sob medida para pequenas e médias empresas."
+    />
+    <meta
+      property="og:title"
+      content="Kora Automação | Automação com IA para empresas"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Do primeiro contato ao agendamento, conectamos as ferramentas que sua equipe já usa."
+    />
+    <meta name="theme-color" content="#070908" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%2310b981' d='M3 5H15V18L3 30ZM3 36 34 3H47L28 24 47 45H31L19 32 7 45H3Z'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap"
+    />
+    <script
+      async
+      src="https://cdn.tailwindcss.com/3.4.17"
+      onload="
+        tailwind.config = {
+          darkMode: 'class',
+          corePlugins: { preflight: false },
+          theme: {
+            extend: {
+              fontFamily: { display: ['Plus Jakarta Sans', 'sans-serif'] },
+            },
+          },
+        }
+      "
+    ></script>
+    <script
+      defer
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+    ></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        --bg: #fff;
+        --panel: #fff;
+        --band: #f8fafc;
+        --ink: #0f172a;
+        --text: #475569;
+        --edge: #e2e8f0;
+        --green: #047857;
+        --shine: #059669;
+        --glass: #ffffffdc;
+        --shadow: 0 10px 36px #064e3b10;
+        scroll-behavior: smooth;
+        scroll-padding-top: 78px;
+      }
+      html.dark {
+        color-scheme: dark;
+        --bg: #070908;
+        --panel: #0f1311;
+        --band: #0a0e0c;
+        --ink: #f7faf9;
+        --text: #adb7b3;
+        --edge: rgb(16 185 129/0.15);
+        --green: #34d399;
+        --shine: #10b981;
+        --glass: linear-gradient(120deg, #1a2925e6, #0c1714db);
+        --shadow: 0 18px 44px #0003;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 16px/1.65 Inter,
+          Arial,
+          sans-serif;
+      }
+      body,
+      header,
+      .band,
+      article,
+      .glass,
+      .integrations,
+      .secondary,
+      .tile {
+        transition:
+          background-color 0.45s,
+          color 0.35s,
+          border-color 0.4s;
+      }
+      a,
+      button {
+        color: inherit;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      button {
+        background: transparent;
+        padding: 0;
+        border: none;
+        font: inherit;
+      }
+      svg {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        display: block;
+      }
+      :focus-visible {
+        outline: 3px solid var(--green);
+        outline-offset: 4px;
+      }
+      .wrap {
+        width: min(86%, 1200px);
+        margin: auto;
+      }
+      #progress {
+        position: fixed;
+        z-index: 15;
+        top: 0;
+        height: 3px;
+        width: 100%;
+        transform: scaleX(0);
+        transform-origin: left;
+        background: #10b981;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: color-mix(in srgb, var(--bg) 90%, transparent);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--edge);
+      }
+      .bar,
+      nav,
+      .brand,
+      .actions,
+      .buttons,
+      .cta,
+      .secondary,
+      .tag,
+      .row,
+      .tools,
+      .tools strong,
+      .record {
+        display: flex;
+        align-items: center;
+      }
+      .bar,
+      .tools {
+        justify-content: space-between;
+      }
+      .bar {
+        min-height: 84px;
+      }
+      .brand {
+        gap: 9px;
+        font:
+          800 30px/0.96 "Plus Jakarta Sans",
+          Arial,
+          sans-serif;
+        letter-spacing: -1.8px;
+      }
+      .brand svg {
+        width: 41px;
+        height: 41px;
+        color: var(--shine);
+      }
+      .brand small {
+        display: block;
+        font:
+          700 8px/1 Inter,
+          sans-serif;
+        letter-spacing: 1.65px;
+        margin: 6px 0 0 2px;
+      }
+      nav {
+        gap: clamp(20px, 2.6vw, 44px);
+        font-size: 14px;
+        color: var(--text);
+        font-weight: 500;
+      }
+      nav a {
+        padding: 12px 0;
+      }
+      nav a:hover,
+      nav a.active {
+        color: var(--green);
+      }
+      .actions {
+        gap: 19px;
+      }
+      button,
+      .tile,
+      .app,
+      .satellite .glass {
+        display: grid;
+        place-items: center;
+      }
+      button {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--edge);
+      }
+      button:hover {
+        color: var(--green);
+      }
+      #hamb,
+      .sun,
+      .dark .moon {
+        display: none;
+      }
+      .dark .sun {
+        display: block;
+      }
+      .cta,
+      .secondary {
+        justify-content: center;
+        gap: 10px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 15px;
+        min-height: 56px;
+        padding: 0 24px;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s,
+          border-color 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta {
+        background: #059669;
+        color: white;
+      }
+      html:not(.dark) .cta {
+        background: #047857;
+      }
+      .dark .cta {
+        background: linear-gradient(110deg, #34d399, #10bf87);
+        color: #031d14;
+        box-shadow: 0 5px 28px #10b98118;
+      }
+      .cta:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          110deg,
+          transparent 34%,
+          #ffffff52,
+          transparent 66%
+        );
+        transform: translateX(-120%);
+        transition: transform 0.6s;
+      }
+      .cta:hover:after {
+        transform: translateX(120%);
+      }
+      .cta:hover,
+      .dark .cta:hover,
+      .secondary:hover {
+        box-shadow: 0 5px 28px #10b98138;
+        transform: translateY(-2px);
+        border-color: var(--shine);
+      }
+      .bar .cta {
+        min-height: 44px;
+        padding: 0 18px;
+        font-size: 14px;
+        border-radius: 10px;
+      }
+      .bar .wa {
+        width: 19px;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse 43% 70% at 74% 50%,
+          #10b98120,
+          transparent
+        );
+      }
+      .hero:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(#10b98110 1px, transparent 1px),
+          linear-gradient(90deg, #10b98110 1px, transparent 1px);
+        background-size: 58px 58px;
+        mask-image: radial-gradient(ellipse at 68% 44%, black, transparent 82%);
+      }
+      .intro {
+        position: relative;
+        display: grid;
+        grid-template-columns: 49% 51%;
+        align-items: center;
+        padding: clamp(40px, 4vw, 70px) 0;
+      }
+      .copy {
+        position: relative;
+        z-index: 1;
+        padding: 26px 0;
+      }
+      .tag {
+        width: fit-content;
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 500;
+        gap: 10px;
+        border: 1px solid #10b98142;
+        background: #10b9810c;
+        border-radius: 50px;
+        padding: 6px 14px;
+      }
+      .tag b,
+      .row b {
+        width: 7px;
+        height: 7px;
+        background: #18d999;
+        box-shadow:
+          0 0 0 4px #10b9811c,
+          0 0 14px #10b98177;
+        border-radius: 50%;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Plus Jakarta Sans", Arial, sans-serif;
+        font-weight: 700;
+        line-height: 1.14;
+        letter-spacing: -0.05em;
+      }
+      h1 {
+        font-size: clamp(48px, 5.35vw, 76px);
+        letter-spacing: -0.062em;
+        line-height: 1.085;
+        margin: 26px 0 24px;
+        font-weight: 800;
+      }
+      h1 span {
+        display: block;
+      }
+      .accent {
+        color: var(--shine);
+      }
+      .dark .accent {
+        background: linear-gradient(105deg, #48e6ab, #10b981 78%);
+        background-clip: text;
+        color: transparent;
+      }
+      p {
+        color: var(--text);
+      }
+      .copy p {
+        font-size: clamp(16px, 1.31vw, 19px);
+        max-width: 26em;
+        line-height: 1.65;
+      }
+      .buttons {
+        gap: 15px;
+        margin-top: 34px;
+      }
+      .secondary {
+        border: 1px solid color-mix(in srgb, var(--text) 30%, transparent);
+        background: var(--panel);
+      }
+      .secondary span {
+        font-size: 21px;
+        font-weight: 400;
+      }
+      .art {
+        position: relative;
+        aspect-ratio: 1;
+        width: 104%;
+        margin-left: -1%;
+        container-type: inline-size;
+        color: var(--green);
+      }
+      .orbit {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+      }
+      .wire {
+        stroke-dasharray: 4 6;
+        stroke-width: 1.8;
+        opacity: 0.7;
+        animation: dash 3s linear infinite;
+      }
+      @keyframes dash {
+        to {
+          stroke-dashoffset: -60;
+        }
+      }
+      .core {
+        position: absolute;
+        inset: 23%;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          #063e30 0,
+          #04372b 35%,
+          #00936480 54%,
+          transparent 70%
+        );
+        filter: drop-shadow(0 0 32px #10b98155);
+      }
+      .core canvas {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+      }
+      .core svg {
+        position: relative;
+        color: #edfff7;
+        width: 27%;
+        height: 27%;
+        filter: drop-shadow(0 0 12px #34d399);
+      }
+      .float {
+        position: absolute;
+        color: var(--ink);
+        font-size: 2.36cqw;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .glass {
+        background: var(--glass);
+        backdrop-filter: blur(13px);
+        box-shadow:
+          var(--shadow),
+          inset 0 1px #ffffff10;
+        padding: 2.55cqw;
+        border: 1px solid #10b9814d;
+        border-radius: 2.7cqw;
+        animation: drift 7s ease-in-out infinite alternate;
+      }
+      @keyframes drift {
+        to {
+          transform: translateY(-1.1cqw);
+        }
+      }
+      .message {
+        left: 5%;
+        top: 7%;
+        width: 43%;
+      }
+      .row {
+        gap: 1.65cqw;
+      }
+      .row b {
+        margin-left: auto;
+        width: 1cqw;
+        height: 1cqw;
+      }
+      .float small {
+        display: block;
+        font-weight: 400;
+        color: var(--text);
+        font-size: 2.08cqw;
+        margin-top: 0.35cqw;
+      }
+      .app {
+        background: #10ac72;
+        width: 5cqw;
+        height: 5cqw;
+        border-radius: 1cqw;
+        color: white;
+      }
+      .app.whatsapp {
+        background: #20c766;
+        width: 6.5cqw;
+        height: 6.5cqw;
+        border-radius: 50%;
+      }
+      .float svg {
+        width: 4cqw;
+        height: 4cqw;
+        color: var(--green);
+      }
+      .app svg {
+        color: white;
+      }
+      .whatsapp svg {
+        width: 4.7cqw;
+        height: 4.7cqw;
+      }
+      .status,
+      .record span,
+      .booking {
+        background: #10b98119;
+        color: var(--green);
+        border-radius: 1cqw;
+      }
+      .status {
+        font-size: 2cqw;
+        margin: 1.9cqw 0 0;
+        padding: 0.8cqw 1.4cqw;
+        width: fit-content;
+      }
+      .sheet {
+        left: 7%;
+        bottom: 6%;
+        width: 38%;
+      }
+      .sheet .glass {
+        animation-delay: -3s;
+      }
+      .record {
+        font-size: 1.96cqw;
+        gap: 1.6cqw;
+        margin-top: 1.2cqw;
+      }
+      .record em {
+        font-style: normal;
+        font-weight: 400;
+        color: var(--text);
+      }
+      .record span {
+        padding: 0.55cqw 1.5cqw;
+        width: 100%;
+        background: linear-gradient(90deg, #10b98123, #10b98115) no-repeat;
+        animation: fill 7s infinite;
+      }
+      .record:last-child span {
+        animation-delay: 1s;
+      }
+      @keyframes fill {
+        0% {
+          background-size: 0% 100%;
+        }
+        23%,
+        100% {
+          background-size: 100% 100%;
+        }
+      }
+      .date {
+        right: 0;
+        bottom: 18%;
+        width: 31%;
+      }
+      .date .glass {
+        animation-delay: -5s;
+      }
+      .booking {
+        margin-top: 1.8cqw;
+        border-left: 2px solid var(--shine);
+        padding: 1.3cqw 1.6cqw;
+      }
+      .satellite .glass {
+        padding: 1.9cqw;
+        border-radius: 2cqw;
+      }
+      .mail {
+        right: 14%;
+        top: 12%;
+      }
+      .hook {
+        left: 11%;
+        top: 52%;
+      }
+      .integrations,
+      .band {
+        background: var(--band);
+        border-block: 1px solid var(--edge);
+      }
+      .tools {
+        min-height: 106px;
+        color: var(--text);
+        gap: 20px;
+        flex-wrap: wrap;
+        padding: 25px 0;
+      }
+      .tools span,
+      .label {
+        text-transform: uppercase;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+      .tools strong {
+        gap: 9px;
+        letter-spacing: -0.035em;
+        font-size: clamp(14px, 1.3vw, 19px);
+      }
+      .tools svg {
+        width: 1.4em;
+        height: 1.4em;
+      }
+      .blockspace {
+        padding: 105px 0;
+      }
+      .label {
+        color: var(--green);
+        margin-bottom: 14px;
+      }
+      h2 {
+        font-size: clamp(34px, 3.6vw, 52px);
+        margin-bottom: 46px;
+      }
+      h3 {
+        font-size: 23px;
+        line-height: 1.3;
+        letter-spacing: -0.035em;
+      }
+      .pair,
+      .trio,
+      .steps,
+      .faqs {
+        display: grid;
+        gap: 20px;
+      }
+      .pair,
+      .faqs {
+        grid-template-columns: 1fr 1fr;
+      }
+      .trio,
+      .steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      article {
+        position: relative;
+        background: var(--panel);
+        border-radius: 21px;
+        padding: clamp(22px, 2.4vw, 36px);
+        box-shadow: var(--shadow);
+        border: 1px solid var(--edge);
+      }
+      article:before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        pointer-events: none;
+        padding: 1px;
+        border-radius: inherit;
+        background: radial-gradient(
+          210px at var(--x, 50%) var(--y, 50%),
+          #34d399,
+          transparent
+        );
+        mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      article:hover:before {
+        opacity: 1;
+      }
+      .pair p {
+        display: flex;
+        gap: 15px;
+        margin-top: 21px;
+      }
+      .pair svg {
+        margin-top: 3px;
+      }
+      .pair article:last-child {
+        background:
+          linear-gradient(120deg, #10b98112, transparent), var(--panel);
+        color: var(--green);
+      }
+      .pair article:last-child svg {
+        color: var(--green);
+      }
+      .service {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .tile {
+        border-radius: 16px;
+        color: var(--green);
+        width: 58px;
+        height: 58px;
+        background: var(--panel);
+        box-shadow: inset 0 0 0 40px #10b98114;
+        border: 1px solid var(--edge);
+        margin-bottom: 25px;
+      }
+      .tile svg {
+        width: 27px;
+        height: 27px;
+      }
+      .service p,
+      .step p {
+        margin: 16px 0 28px;
+      }
+      body .service .outlineBtn,
+      html:not(.dark) .service .outlineBtn {
+        margin-top: auto;
+        box-shadow: none;
+        background: transparent;
+        color: var(--green);
+        border: 1px solid #10b98150;
+        width: 100%;
+        padding: 0 8px;
+        font-size: 14px;
+        min-height: 48px;
+      }
+      .steps {
+        position: relative;
+        text-align: center;
+        gap: 0;
+      }
+      .steps > svg {
+        position: absolute;
+        width: 66.66%;
+        left: 16.67%;
+        top: 24px;
+        height: 10px;
+        stroke: var(--shine);
+        stroke-width: 1;
+        stroke-dasharray: 4 5;
+      }
+      .steps .pulse {
+        stroke-dasharray: 55 600;
+        stroke-width: 3;
+        filter: drop-shadow(0 0 3px #10b981);
+        animation: pulse 4s linear infinite;
+      }
+      @keyframes pulse {
+        from {
+          stroke-dashoffset: 55;
+        }
+        to {
+          stroke-dashoffset: -600;
+        }
+      }
+      .step {
+        position: relative;
+        padding: 0 6%;
+      }
+      .step .tile {
+        margin: 0 auto 26px;
+      }
+      .faqs {
+        grid-template-columns: 2fr 3fr;
+      }
+      details {
+        border-bottom: 1px solid var(--edge);
+      }
+      summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 21px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        font-weight: 600;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:after {
+        content: "+";
+        color: var(--green);
+        font-size: 24px;
+        transition: transform 0.3s;
+      }
+      details[open] summary:after {
+        transform: rotate(45deg);
+      }
+      details p {
+        padding: 0 26px 22px 0;
+      }
+      footer {
+        padding: 36px 0;
+      }
+      footer p {
+        font-size: 13px;
+        text-align: center;
+        margin-top: 26px;
+        border-top: 1px solid var(--edge);
+        padding-top: 25px;
+      }
+      @media (max-width: 1080px) {
+        .wrap {
+          width: 92%;
+        }
+        .buttons a {
+          padding: 0 15px;
+          font-size: 14px;
+        }
+        .trio {
+          gap: 12px;
+        }
+        .service {
+          padding: 20px;
+        }
+        .service h3 {
+          font-size: 21px;
+        }
+      }
+      @media (max-width: 900px) {
+        header nav {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          padding: 20px;
+          background: var(--panel);
+          box-shadow: var(--shadow);
+        }
+        header nav.show,
+        #hamb {
+          display: grid;
+          gap: 0;
+        }
+        .intro {
+          grid-template-columns: 1fr;
+          padding: 32px 0;
+        }
+        .copy {
+          text-align: center;
+        }
+        .tag,
+        .copy p {
+          margin-inline: auto;
+        }
+        .buttons,
+        .tools {
+          justify-content: center;
+        }
+        h1 {
+          font-size: clamp(40px, 10vw, 70px);
+        }
+        .art {
+          width: min(100%, 600px);
+          margin: 0 auto;
+        }
+        .trio,
+        .faqs {
+          grid-template-columns: 1fr;
+        }
+        .service {
+          padding: 28px;
+        }
+        .service .outlineBtn {
+          max-width: 290px;
+        }
+        footer .bar {
+          flex-direction: column;
+          gap: 25px;
+        }
+        .tools span {
+          width: 100%;
+          text-align: center;
+        }
+        .blockspace {
+          padding: 72px 0;
+        }
+      }
+      @media (max-width: 680px) {
+        .bar {
+          min-height: 68px;
+        }
+        .brand {
+          font-size: 24px;
+          gap: 6px;
+        }
+        .brand small {
+          font-size: 7px;
+          letter-spacing: 1px;
+        }
+        .brand svg {
+          width: 33px;
+          height: 33px;
+        }
+        .actions {
+          gap: 6px;
+        }
+        header .cta {
+          display: none;
+        }
+        .tag {
+          font-size: 11px;
+        }
+        .copy {
+          padding: 14px 0 20px;
+        }
+        .copy p {
+          font-size: 15px;
+          max-width: 94%;
+        }
+        .buttons {
+          gap: 9px;
+          margin-top: 26px;
+        }
+        .buttons a {
+          font-size: 13px;
+          padding: 0 12px;
+          gap: 6px;
+          min-height: 50px;
+        }
+        .art {
+          width: 106%;
+          margin-left: -3%;
+        }
+        .message {
+          width: 48%;
+          left: 3%;
+        }
+        .float {
+          font-size: 2.68cqw;
+        }
+        .float small,
+        .record,
+        .status {
+          font-size: 2.38cqw;
+        }
+        .date {
+          width: 33%;
+        }
+        .sheet {
+          width: 41%;
+        }
+        .pair,
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .steps {
+          text-align: left;
+          gap: 28px;
+        }
+        .step {
+          padding: 0 0 0 76px;
+        }
+        .step .tile {
+          position: absolute;
+          top: 0;
+          left: 0;
+        }
+        .step p {
+          margin: 9px 0 0;
+        }
+        .steps > svg {
+          width: 10px;
+          left: 24px;
+          height: 77%;
+          writing-mode: vertical-lr;
+          transform: none;
+        }
+        .steps > svg path {
+          d: path("M300 0V10");
+          vector-effect: non-scaling-stroke;
+          stroke-dasharray: 2 5;
+        }
+        .steps > svg .pulse {
+          stroke-dasharray: 38 600;
+        }
+        footer nav {
+          font-size: 12px;
+          gap: 14px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        h2 {
+          margin-bottom: 30px;
+        }
+        .tools {
+          gap: 16px;
+        }
+        .tools strong {
+          font-size: 13px;
+          gap: 6px;
+        }
+      }
+      @media (max-width: 370px) {
+        .buttons {
+          flex-direction: column;
+        }
+        .buttons a {
+          width: 100%;
+        }
+        h1 {
+          font-size: 11vw;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+      .bridge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        height: 0;
+        position: relative;
+        z-index: 2;
+        color: var(--green);
+      }
+      .bridge span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-weight: 600;
+        font-size: 13px;
+        background: var(--glass);
+        padding: 12px 18px;
+        backdrop-filter: blur(12px);
+        border: 1px solid #10b98140;
+        box-shadow: var(--shadow);
+        border-radius: 14px;
+      }
+      .bridge b {
+        width: 48px;
+        height: 1px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--shine) 0 4px,
+          transparent 4px 10px
+        );
+        animation: travel 2s linear infinite;
+      }
+      @keyframes travel {
+        to {
+          background-position: 40px;
+        }
+      }
+      @media (max-width: 680px) {
+        .bridge span {
+          font-size: 0;
+          gap: 0;
+          padding: 12px;
+        }
+        .bridge b {
+          width: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body id="inicio">
+    <div id="progress"></div>
+
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#inicio"
+          ><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+            <path
+              d="M3 5Q3 3 5 3H15V18L3 30ZM3 36 32 5Q34 3 37 3H47L28 24 47 45H33Q31 45 29 43L19 32 7 45H3Z"
+            />
+            <circle cx="41" cy="24" r="4.2" /></svg
+          ><span>Kora<small>AUTOMAÇÃO</small></span></a
+        >
+        <nav id="menu" aria-label="Principal">
+          <a href="#inicio">Início</a><a href="#solucoes">Soluções</a
+          ><a href="#como">Como funciona</a><a href="#faq">FAQ</a>
+        </nav>
+        <div class="actions">
+          <button id="theme" aria-label="Ativar tema claro">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            >
+              <g class="sun">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+                />
+              </g>
+              <path class="moon" d="M21 14A9 9 0 0 1 10 3 9 9 0 1 0 21 14Z" />
+            </svg></button
+          ><a
+            class="cta"
+            href="https://wa.me/5514998441729?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Kora%20e%20me%20interessei%20pelas%20solu%C3%A7%C3%B5es%20de%20automa%C3%A7%C3%A3o.%20Como%20voc%C3%AAs%20podem%20ajudar%20minha%20empresa%3F"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                fill-rule="evenodd"
+                d="M12 1A11 11 0 0 0 2.45 17.46L1 23l5.68-1.48A11 11 0 1 0 12 1Zm0 1.92a9.08 9.08 0 1 1-5.03 16.64l-3.3.87.89-3.21A9.08 9.08 0 0 1 12 2.92ZM8 7c-.43 0-1.56 1.15-1.56 2.67 0 2.35 3.47 6.65 7.49 7.4 1.5.28 3.23-.42 3.48-2.06.05-.44.04-.68-.23-.82l-2.36-1.14c-.32-.15-.51-.16-.73.15l-1.03 1.24c-.22.24-.45.19-.75.04a7.5 7.5 0 0 1-3.02-2.69c-.2-.31-.14-.47.08-.71.4-.44.97-.99.78-1.49L9.2 7.4C9.05 7 8.8 7 8 7Z"
+              /></svg
+            >Falar com a Kora</a
+          ><button
+            id="hamb"
+            aria-expanded="false"
+            aria-controls="menu"
+            aria-label="Menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap intro">
+          <div class="copy">
+            <div class="tag"><b></b> Automação com inteligência artificial</div>
+
+            <h1>
+              <span>Ganhe tempo.</span><span>Venda mais no</span
+              ><span class="accent">automático.</span>
+            </h1>
+            <p>
+              A Kora automatiza seu atendimento no WhatsApp, organiza processos
+              e cria sites que transformam visitas em oportunidades de venda.
+            </p>
+            <div class="buttons">
+              <a
+                class="cta"
+                href="https://wa.me/5514998441729?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Kora%20e%20me%20interessei%20pelas%20solu%C3%A7%C3%B5es%20de%20automa%C3%A7%C3%A3o.%20Como%20voc%C3%AAs%20podem%20ajudar%20minha%20empresa%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    d="M12 1A11 11 0 0 0 2.45 17.46L1 23l5.68-1.48A11 11 0 1 0 12 1Zm0 1.92a9.08 9.08 0 1 1-5.03 16.64l-3.3.87.89-3.21A9.08 9.08 0 0 1 12 2.92ZM8 7c-.43 0-1.56 1.15-1.56 2.67 0 2.35 3.47 6.65 7.49 7.4 1.5.28 3.23-.42 3.48-2.06.05-.44.04-.68-.23-.82l-2.36-1.14c-.32-.15-.51-.16-.73.15l-1.03 1.24c-.22.24-.45.19-.75.04a7.5 7.5 0 0 1-3.02-2.69c-.2-.31-.14-.47.08-.71.4-.44.97-.99.78-1.49L9.2 7.4C9.05 7 8.8 7 8 7Z"
+                  /></svg
+                >Quero automatizar</a
+              ><a class="secondary" href="#solucoes"
+                >Ver soluções <span>↓</span></a
+              >
+            </div>
+          </div>
+
+          <figure
+            class="art"
+            aria-label="Exemplo ilustrativo de automação do WhatsApp à agenda"
+          >
+            <svg
+              class="orbit"
+              viewBox="0 0 600 600"
+              fill="none"
+              stroke="currentColor"
+            >
+              <circle cx="300" cy="300" r="259" opacity=".18" />
+              <circle
+                cx="300"
+                cy="300"
+                r="210"
+                opacity=".26"
+                stroke-dasharray="2 7"
+              />
+              <g class="wire">
+                <path
+                  d="M141 129V263Q141 300 178 300H300H471Q506 300 506 335V450M300 300V437Q300 470 267 470H120V338"
+                />
+                <path d="M300 300H378Q411 300 411 267V113H492" />
+              </g>
+              <g fill="currentColor">
+                <circle cx="265" cy="43" r="3" />
+                <circle cx="506" cy="357" r="4" />
+                <circle cx="141" cy="230" r="4" />
+                <circle cx="363" cy="551" r="3" />
+                <circle cx="411" cy="178" r="4" />
+              </g>
+            </svg>
+            <div class="core">
+              <canvas width="640" height="640"></canvas
+              ><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M3 5Q3 3 5 3H15V18L3 30ZM3 36 32 5Q34 3 37 3H47L28 24 47 45H33Q31 45 29 43L19 32 7 45H3Z"
+                />
+                <circle cx="41" cy="24" r="4.2" />
+              </svg>
+            </div>
+
+            <div class="float message" data-shift="-35">
+              <div class="glass">
+                <div class="row">
+                  <span class="app whatsapp"
+                    ><svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        fill="currentColor"
+                        fill-rule="evenodd"
+                        d="M12 1A11 11 0 0 0 2.45 17.46L1 23l5.68-1.48A11 11 0 1 0 12 1Zm0 1.92a9.08 9.08 0 1 1-5.03 16.64l-3.3.87.89-3.21A9.08 9.08 0 0 1 12 2.92ZM8 7c-.43 0-1.56 1.15-1.56 2.67 0 2.35 3.47 6.65 7.49 7.4 1.5.28 3.23-.42 3.48-2.06.05-.44.04-.68-.23-.82l-2.36-1.14c-.32-.15-.51-.16-.73.15l-1.03 1.24c-.22.24-.45.19-.75.04a7.5 7.5 0 0 1-3.02-2.69c-.2-.31-.14-.47.08-.71.4-.44.97-.99.78-1.49L9.2 7.4C9.05 7 8.8 7 8 7Z"
+                      /></svg
+                  ></span>
+                  <div>WhatsApp Business<small>Nova mensagem</small></div>
+                  <b></b>
+                </div>
+
+                <div class="status">✓✓ &nbsp; Respondido em 3s</div>
+              </div>
+            </div>
+
+            <div class="float sheet" data-shift="-19">
+              <div class="glass">
+                <div class="row">
+                  <span class="app"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="white"
+                      stroke-width="1.6"
+                    >
+                      <rect x="5" y="3" width="14" height="18" rx="2" />
+                      <path d="M5 9h14M5 15h14M11 9v12" /></svg></span
+                  >Planilha de leads
+                </div>
+
+                <div class="record">
+                  <em>01</em><span>Lead Qualificado</span>
+                </div>
+                <div class="record"><em>02</em><span>Agendado</span></div>
+              </div>
+            </div>
+
+            <div class="float date" data-shift="31">
+              <div class="glass">
+                <div class="row">
+                  <i aria-hidden="true" data-lucide="calendar-check"></i>Agenda
+                </div>
+                <div class="booking">
+                  14:00 – 14:30<small>Horário reservado</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="float satellite mail" data-shift="30">
+              <div class="glass">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                >
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="m3 6 9 7 9-7" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="float satellite hook" data-shift="22">
+              <div class="glass">
+                <i aria-hidden="true" data-lucide="webhook"></i>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+      <div class="integrations">
+        <div class="wrap tools">
+          <span>Integrações com</span>
+          <strong
+            ><svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                fill-rule="evenodd"
+                d="M12 1A11 11 0 0 0 2.45 17.46L1 23l5.68-1.48A11 11 0 1 0 12 1Zm0 1.92a9.08 9.08 0 1 1-5.03 16.64l-3.3.87.89-3.21A9.08 9.08 0 0 1 12 2.92ZM8 7c-.43 0-1.56 1.15-1.56 2.67 0 2.35 3.47 6.65 7.49 7.4 1.5.28 3.23-.42 3.48-2.06.05-.44.04-.68-.23-.82l-2.36-1.14c-.32-.15-.51-.16-.73.15l-1.03 1.24c-.22.24-.45.19-.75.04a7.5 7.5 0 0 1-3.02-2.69c-.2-.31-.14-.47.08-.71.4-.44.97-.99.78-1.49L9.2 7.4C9.05 7 8.8 7 8 7Z"
+              /></svg
+            >WhatsApp</strong
+          ><strong
+            ><i aria-hidden="true" data-lucide="sheet"></i>Google Sheets</strong
+          ><strong
+            ><i aria-hidden="true" data-lucide="calendar-days"></i>Google
+            Agenda</strong
+          ><strong><i aria-hidden="true" data-lucide="mail"></i>Gmail</strong
+          ><strong><i aria-hidden="true" data-lucide="workflow"></i>n8n</strong>
+        </div>
+      </div>
+
+      <section class="wrap blockspace" id="rotina">
+        <div class="label">Antes e depois</div>
+        <h2>O que muda na sua rotina?</h2>
+        <div class="pair grid gap-5 md:grid-cols-2">
+          <article>
+            <h3>Antes da automação</h3>
+            <p>
+              <i aria-hidden="true" data-lucide="minus"></i>O cliente pede um
+              horário à noite e espera até a manhã seguinte.
+            </p>
+            <p>
+              <i aria-hidden="true" data-lucide="minus"></i>A equipe copia nomes
+              e pedidos do WhatsApp para a planilha.
+            </p>
+            <p>
+              <i aria-hidden="true" data-lucide="minus"></i>Duas pessoas
+              oferecem o mesmo horário a clientes diferentes.
+            </p>
+          </article>
+          <article>
+            <h3>Com a Kora</h3>
+            <p>
+              <i aria-hidden="true" data-lucide="check"></i>O assistente
+              consulta a agenda e oferece horários disponíveis na conversa.
+            </p>
+            <p>
+              <i aria-hidden="true" data-lucide="check"></i>Cada novo contato
+              entra na planilha com o serviço solicitado e a etapa da venda.
+            </p>
+            <p>
+              <i aria-hidden="true" data-lucide="check"></i>Ao confirmar, o
+              horário fica reservado na agenda compartilhada.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="solucoes" class="band">
+        <div class="wrap blockspace">
+          <div class="label">Nossas soluções</div>
+          <h2>Onde sua equipe perde mais tempo?</h2>
+          <div class="trio grid gap-5 lg:grid-cols-3">
+            <article class="service">
+              <div class="tile">
+                <i aria-hidden="true" data-lucide="messages-square"></i>
+              </div>
+              <h3>Atendimento e agenda no WhatsApp</h3>
+              <p>
+                Responda dúvidas frequentes, identifique o que o cliente precisa
+                e marque horários. Quando a conversa exigir uma pessoa, sua
+                equipe assume.
+              </p>
+              <a
+                class="cta outlineBtn"
+                href="https://wa.me/5514998441729?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Kora%20e%20me%20interessei%20em%20automatizar%20o%20atendimento%20e%20os%20agendamentos%20pelo%20WhatsApp.%20Como%20funciona%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    d="M12 1A11 11 0 0 0 2.45 17.46L1 23l5.68-1.48A11 11 0 1 0 12 1Zm0 1.92a9.08 9.08 0 1 1-5.03 16.64l-3.3.87.89-3.21A9.08 9.08 0 0 1 12 2.92ZM8 7c-.43 0-1.56 1.15-1.56 2.67 0 2.35 3.47 6.65 7.49 7.4 1.5.28 3.23-.42 3.48-2.06.05-.44.04-.68-.23-.82l-2.36-1.14c-.32-.15-.51-.16-.73.15l-1.03 1.24c-.22.24-.45.19-.75.04a7.5 7.5 0 0 1-3.02-2.69c-.2-.31-.14-.47.08-.71.4-.44.97-.99.78-1.49L9.2 7.4C9.05 7 8.8 7 8 7Z"
+                  /></svg
+                >Automatizar atendimento</a
+              >
+            </article>
+            <article class="service">
+              <div class="tile">
+                <i aria-hidden="true" data-lucide="sheet"></i>
+              </div>
+              <h3>Automação de processos e planilhas</h3>
+              <p>
+                Conecte formulários, planilhas e e-mail. Uma nova solicitação
+                pode atualizar um registro e avisar o responsável sem que
+                ninguém precise copiar dados.
+              </p>
+              <a
+                class="cta outlineBtn"
+                href="https://wa.me/5514998441729?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Kora%20e%20me%20interessei%20em%20automatizar%20processos%20e%20planilhas%20da%20minha%20empresa.%20Podemos%20conversar%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    d="M12 1A11 11 0 0 0 2.45 17.46L1 23l5.68-1.48A11 11 0 1 0 12 1Zm0 1.92a9.08 9.08 0 1 1-5.03 16.64l-3.3.87.89-3.21A9.08 9.08 0 0 1 12 2.92ZM8 7c-.43 0-1.56 1.15-1.56 2.67 0 2.35 3.47 6.65 7.49 7.4 1.5.28 3.23-.42 3.48-2.06.05-.44.04-.68-.23-.82l-2.36-1.14c-.32-.15-.51-.16-.73.15l-1.03 1.24c-.22.24-.45.19-.75.04a7.5 7.5 0 0 1-3.02-2.69c-.2-.31-.14-.47.08-.71.4-.44.97-.99.78-1.49L9.2 7.4C9.05 7 8.8 7 8 7Z"
+                  /></svg
+                >Conectar processos</a
+              >
+            </article>
+            <article class="service">
+              <div class="tile">
+                <i aria-hidden="true" data-lucide="panels-top-left"></i>
+              </div>
+              <h3>Sites e sistemas sob medida</h3>
+              <p>
+                Apresente seus serviços em uma página que leva o visitante ao
+                WhatsApp. Se precisar gerenciar pedidos e cadastros, projetamos
+                um sistema à parte.
+              </p>
+              <a
+                class="cta outlineBtn"
+                href="https://wa.me/5514998441729?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Kora%20e%20me%20interessei%20em%20criar%20um%20site%20ou%20sistema%20sob%20medida.%20Como%20posso%20pedir%20um%20or%C3%A7amento%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    d="M12 1A11 11 0 0 0 2.45 17.46L1 23l5.68-1.48A11 11 0 1 0 12 1Zm0 1.92a9.08 9.08 0 1 1-5.03 16.64l-3.3.87.89-3.21A9.08 9.08 0 0 1 12 2.92ZM8 7c-.43 0-1.56 1.15-1.56 2.67 0 2.35 3.47 6.65 7.49 7.4 1.5.28 3.23-.42 3.48-2.06.05-.44.04-.68-.23-.82l-2.36-1.14c-.32-.15-.51-.16-.73.15l-1.03 1.24c-.22.24-.45.19-.75.04a7.5 7.5 0 0 1-3.02-2.69c-.2-.31-.14-.47.08-.71.4-.44.97-.99.78-1.49L9.2 7.4C9.05 7 8.8 7 8 7Z"
+                  /></svg
+                >Planejar meu projeto</a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="wrap blockspace" id="como">
+        <div class="label">Como funciona</div>
+        <h2>Da primeira mensagem à reserva</h2>
+        <div class="steps">
+          <svg viewBox="0 0 600 10" preserveAspectRatio="none" fill="none">
+            <path d="M0 5H600" />
+            <path class="pulse" d="M0 5H600" />
+          </svg>
+          <div class="step">
+            <div class="tile">
+              <i aria-hidden="true" data-lucide="message-circle"></i>
+            </div>
+            <h3>01. O cliente escreve</h3>
+            <p>
+              Uma pessoa chama sua clínica no WhatsApp e pergunta se há horário
+              na sexta.
+            </p>
+          </div>
+          <div class="step">
+            <div class="tile">
+              <i aria-hidden="true" data-lucide="git-branch"></i>
+            </div>
+            <h3>02. A Kora consulta</h3>
+            <p>
+              O assistente identifica o serviço, consulta a agenda e apresenta
+              as opções livres.
+            </p>
+          </div>
+          <div class="step">
+            <div class="tile">
+              <i aria-hidden="true" data-lucide="calendar-check"></i>
+            </div>
+            <h3>03. A agenda atualiza</h3>
+            <p>
+              O cliente escolhe um horário. A automação registra a reserva e
+              envia a confirmação.
+            </p>
+          </div>
+        </div>
+      </section>
+      <div class="bridge" aria-hidden="true">
+        <span
+          ><svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M12 1A11 11 0 0 0 2.45 17.46L1 23l5.68-1.48A11 11 0 1 0 12 1Zm0 1.92a9.08 9.08 0 1 1-5.03 16.64l-3.3.87.89-3.21A9.08 9.08 0 0 1 12 2.92ZM8 7c-.43 0-1.56 1.15-1.56 2.67 0 2.35 3.47 6.65 7.49 7.4 1.5.28 3.23-.42 3.48-2.06.05-.44.04-.68-.23-.82l-2.36-1.14c-.32-.15-.51-.16-.73.15l-1.03 1.24c-.22.24-.45.19-.75.04a7.5 7.5 0 0 1-3.02-2.69c-.2-.31-.14-.47.08-.71.4-.44.97-.99.78-1.49L9.2 7.4C9.05 7 8.8 7 8 7Z"
+            /></svg
+          >Mensagem recebida</span
+        ><b></b
+        ><span
+          ><i aria-hidden="true" data-lucide="sheet"></i>Contato
+          registrado</span
+        ><b></b
+        ><span
+          ><i aria-hidden="true" data-lucide="calendar-check"></i>Reserva
+          confirmada</span
+        >
+      </div>
+      <section class="band" id="faq">
+        <div class="wrap blockspace faqs">
+          <div>
+            <div class="label">FAQ</div>
+            <h2>Perguntas frequentes</h2>
+          </div>
+          <div>
+            <details>
+              <summary>
+                Minha empresa é pequena. Vale a pena automatizar?
+              </summary>
+              <p>
+                Comece por uma tarefa que se repete todo dia. Se o seu salão
+                recebe dezenas de perguntas sobre horários, por exemplo, podemos
+                comparar o tempo gasto no atendimento com o custo da integração.
+              </p>
+            </details>
+            <details>
+              <summary>Preciso trocar as ferramentas que já uso?</summary>
+              <p>
+                Primeiro verificamos se a sua agenda, planilha ou sistema
+                permite integração. Se houver limitações, explicamos as
+                alternativas e os custos antes da contratação.
+              </p>
+            </details>
+            <details>
+              <summary>Posso assumir uma conversa no WhatsApp?</summary>
+              <p>
+                Sim. Definimos com você quando transferir a conversa para uma
+                pessoa. Se faltar um preço aprovado ou surgir uma questão
+                sensível, o assistente encaminha o atendimento à equipe.
+              </p>
+            </details>
+            <details>
+              <summary>Quanto custa e o que entra na proposta?</summary>
+              <p>
+                O valor depende do volume de atendimentos e das integrações. A
+                proposta separa implantação, manutenção e despesas com serviços
+                como WhatsApp, IA, domínio e hospedagem.
+              </p>
+            </details>
+            <details>
+              <summary>O que acontece depois da entrega?</summary>
+              <p>
+                Testamos o fluxo com exemplos da sua rotina e ensinamos o
+                responsável a operar a solução. Você recebe um guia de uso e
+                pode contratar manutenção conforme a necessidade.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div class="bar">
+        <a class="brand" href="#inicio"
+          ><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+            <path
+              d="M3 5Q3 3 5 3H15V18L3 30ZM3 36 32 5Q34 3 37 3H47L28 24 47 45H33Q31 45 29 43L19 32 7 45H3Z"
+            />
+            <circle cx="41" cy="24" r="4.2" /></svg
+          ><span>Kora<small>AUTOMAÇÃO</small></span></a
+        >
+        <nav aria-label="Rodapé">
+          <a href="#inicio">Início</a><a href="#solucoes">Soluções</a
+          ><a href="#como">Como funciona</a><a href="#faq">FAQ</a>
+        </nav>
+        <a
+          class="cta"
+          href="https://wa.me/5514998441729?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Kora%20e%20me%20interessei%20pelas%20solu%C3%A7%C3%B5es%20de%20automa%C3%A7%C3%A3o.%20Como%20voc%C3%AAs%20podem%20ajudar%20minha%20empresa%3F"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M12 1A11 11 0 0 0 2.45 17.46L1 23l5.68-1.48A11 11 0 1 0 12 1Zm0 1.92a9.08 9.08 0 1 1-5.03 16.64l-3.3.87.89-3.21A9.08 9.08 0 0 1 12 2.92ZM8 7c-.43 0-1.56 1.15-1.56 2.67 0 2.35 3.47 6.65 7.49 7.4 1.5.28 3.23-.42 3.48-2.06.05-.44.04-.68-.23-.82l-2.36-1.14c-.32-.15-.51-.16-.73.15l-1.03 1.24c-.22.24-.45.19-.75.04a7.5 7.5 0 0 1-3.02-2.69c-.2-.31-.14-.47.08-.71.4-.44.97-.99.78-1.49L9.2 7.4C9.05 7 8.8 7 8 7Z"
+            /></svg
+          >Falar com a Kora</a
+        >
+      </div>
+      <p>Kora Automação © 2026 — Atendimento digital em todo o Brasil</p>
+    </footer>
+    <script>
+      // Para trocar o contato, substitua o número nos seis links wa.me acima.
+      const all = (selector) => [...document.querySelectorAll(selector)];
+      const root = document.documentElement;
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      const themeButton = document.querySelector("#theme");
+      themeButton.onclick = () => {
+        const dark = root.classList.toggle("dark");
+        themeButton.setAttribute(
+          "aria-label",
+          dark ? "Ativar tema claro" : "Ativar tema escuro",
+        );
+        document.querySelector('meta[name="theme-color"]').content = dark
+          ? "#070908"
+          : "#ffffff";
+      };
+      const toggle = document.querySelector("#hamb"),
+        menu = document.querySelector("#menu");
+      function setMenu(open) {
+        menu.classList.toggle("show", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.textContent = open ? "×" : "☰";
+      }
+      toggle.onclick = () => setMenu(!menu.classList.contains("show"));
+      document.addEventListener("click", (e) => {
+        if (!toggle.contains(e.target)) setMenu(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menu.classList.contains("show")) {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+      const links = all("#menu a");
+      function progress() {
+        const max = root.scrollHeight - innerHeight;
+        document.querySelector("#progress").style.transform =
+          "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+        let active = links[0];
+        links.forEach((link) => {
+          if (
+            document.querySelector(link.hash).getBoundingClientRect().top < 155
+          )
+            active = link;
+        });
+        if (scrollY >= max - 2) active = links.at(-1);
+        links.forEach((link) =>
+          link.classList.toggle("active", active === link),
+        );
+      }
+      addEventListener("scroll", progress, { passive: true });
+      addEventListener("resize", progress);
+      progress();
+      all("article").forEach(
+        (el) =>
+          (el.onpointermove = (e) => {
+            const box = el.getBoundingClientRect();
+            el.style.setProperty("--x", e.clientX - box.left + "px");
+            el.style.setProperty("--y", e.clientY - box.top + "px");
+          }),
+      );
+      all("details").forEach((el) => {
+        const summary = el.querySelector("summary");
+        let busy = false;
+        summary.onclick = (e) => {
+          if (reduced.matches || !el.animate) return;
+          e.preventDefault();
+          if (busy) return;
+          busy = true;
+          const opening = !el.open,
+            start = el.offsetHeight;
+          el.open = true;
+          el.style.overflow = "hidden";
+          const end = opening ? el.offsetHeight : summary.offsetHeight + 1;
+          const anim = el.animate(
+            [{ height: start + "px" }, { height: end + "px" }],
+            { duration: 300, easing: "ease-in-out" },
+          );
+          anim.onfinish = () => {
+            el.open = opening;
+            el.style.overflow = "";
+            busy = false;
+            progress();
+            window.ScrollTrigger?.refresh();
+          };
+        };
+      });
+      // A esfera é desenhada localmente. A malha gira somente enquanto está visível.
+      function sphere() {
+        const canvas = document.querySelector("canvas"),
+          ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.translate(320, 320);
+        let previous = -100,
+          running = false,
+          frame;
+        function draw(time) {
+          if (running && !reduced.matches) frame = requestAnimationFrame(draw);
+          if (time - previous < 48 && !reduced.matches) return;
+          previous = time;
+          const t = time * 0.00038;
+          ctx.clearRect(-320, -320, 640, 640);
+          ctx.globalCompositeOperation = "lighter";
+          for (let j = 0; j < 82; j++) {
+            const f = j / 81;
+            ctx.beginPath();
+            for (let i = 0; i <= 240; i++) {
+              const a = (i * Math.PI) / 120;
+              const r =
+                218 +
+                39 * f +
+                Math.sin(3 * a + t + f * 5) * 24 +
+                Math.cos(a * 5 - t + f * 2) * 16 +
+                Math.sin(2 * a - t) * 13;
+              const x = r * Math.cos(a),
+                y = r * Math.sin(a);
+              if (!i) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+              if (i % 2 === 0 && j % 3 === 0) {
+                ctx.fillStyle = "rgba(75,255,184,.58)";
+                ctx.fillRect(x, y, 2, 2);
+              }
+            }
+            ctx.strokeStyle =
+              "rgba(16,228,142," +
+              (0.055 + 0.16 * Math.pow(Math.cos(f * 8 + t), 6)) +
+              ")";
+            ctx.lineWidth = 1.25;
+            ctx.stroke();
+          }
+          for (let i = 0; i < 900; i++) {
+            const a = i * 2.39996 + t * 0.25,
+              r = 148 + 165 * (((i * 137) % 901) / 901);
+            ctx.fillStyle =
+              "rgba(65,255,177," + (0.32 + 0.29 * Math.cos(i + t * 4)) + ")";
+            ctx.fillRect(r * Math.cos(a), r * Math.sin(a), 2, 2);
+          }
+        }
+        draw(0);
+        if (!window.IntersectionObserver) return;
+        function refresh() {
+          cancelAnimationFrame(frame);
+          if (running) draw(performance.now());
+        }
+        new IntersectionObserver(([entry]) => {
+          running = entry.isIntersecting;
+          refresh();
+        }).observe(canvas);
+        reduced.addEventListener("change", refresh);
+      }
+      sphere();
+      document.addEventListener("DOMContentLoaded", () => {
+        window.lucide?.createIcons();
+        if (!window.gsap || !window.ScrollTrigger) return;
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+          if (scrollY < 60 && performance.now() < 3200) {
+            gsap.from(".tag,h1 span,.copy p,.buttons", {
+              y: 20,
+              opacity: 0.2,
+              duration: 0.68,
+              stagger: 0.075,
+              ease: "power3.out",
+            });
+            gsap.from(".glass", {
+              opacity: 0.25,
+              stagger: 0.07,
+              duration: 0.65,
+              ease: "power2.out",
+            });
+          }
+          all(".float").forEach((card) =>
+            gsap.to(card, {
+              yPercent: Number(card.dataset.shift),
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: 0.65,
+              },
+            }),
+          );
+          gsap.fromTo(
+            ".bridge span",
+            { y: 12 },
+            {
+              y: -12,
+              stagger: 0.15,
+              scrollTrigger: {
+                trigger: ".bridge",
+                start: "top bottom",
+                end: "top top",
+                scrub: true,
+              },
+            },
+          );
+          all(".blockspace").forEach((section) => {
+            gsap.from(
+              section.querySelectorAll(".label,h2,article,.step,details"),
+              {
+                y: 26,
+                opacity: 0.25,
+                stagger: 0.09,
+                duration: 0.75,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: section,
+                  start: "top 86%",
+                  once: true,
+                },
+              },
+            );
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
